@@ -2,6 +2,8 @@ services:
   postgres:
     image: postgres:16
     container_name: keycloak-sso-postgres
+    ports:
+      - "5433:5432"        # 호스트 5433 → 컨테이너 5432 (로컬 Postgres 5432와 충돌 방지). GUI 툴로 접속용.
     environment:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak

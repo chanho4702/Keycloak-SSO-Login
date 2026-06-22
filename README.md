@@ -33,6 +33,12 @@ Keycloak Identity Brokering으로 처리한다.
 4. **구글 brokering:** 로그인 화면 "Sign in with Google" → federated 유저 진입.
 5. **Single Logout:** 5173 "중앙 로그아웃" → 5174 새로고침 → 로그인 화면 다시 노출(Keycloak 세션 종료).
 
+### 실습 결과 — SSO 세션 공유
+app-a(5173)에서 한 번 로그인하면 app-b(5174)는 별도 로그인 없이 같은 사용자(`admin@demo.com`)로
+통과한다. 두 SPA가 Keycloak 세션 쿠키를 공유함을 확인할 수 있다.
+
+![app-a(5173)와 app-b(5174)가 동일 사용자로 로그인된 SSO 결과](docs/img/sso-shared-login.png)
+
 ## 구성 요소
 - `docker-compose.yml`, `realm-export.json` — Keycloak + Postgres, `sso-demo` realm 박제(자동 import).
 - `app-a/`, `app-b/` — Spring Boot 4 / Java 24 OAuth2 Resource Server (JWT 검증만, stateless).
