@@ -1,0 +1,2 @@
+# secrets — never commit real credentials (.env.example is the tracked template)
+.env
